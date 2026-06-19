@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>简明指南 · 雷速</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, "PingFang SC", "Microsoft YaHei", Helvetica, sans-serif;
+      background: linear-gradient(145deg, #fbeee6 0%, #fce4ce 50%, #f7d5b6 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      line-height: 1.7;
+      color: #3d2c1b;
+    }
+
+    .card {
+      max-width: 860px;
+      width: 100%;
+      background: rgba(255, 250, 242, 0.92);
+      backdrop-filter: blur(3px);
+      border-radius: 48px 24px 48px 24px;
+      padding: 2.8rem 2.8rem 3.2rem;
+      box-shadow: 0 12px 30px rgba(120, 80, 40, 0.1), 0 4px 12px rgba(0,0,0,0.03);
+      transition: box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 18px 40px rgba(140, 90, 40, 0.12);
+    }
+
+    /* 开场短句 */
+    .opener {
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+      color: #6b4e2e;
+      border-left: 4px solid #d9b382;
+      padding-left: 1.2rem;
+      margin-bottom: 2rem;
+      font-weight: 400;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 530;
+      margin-bottom: 0.75rem;
+      color: #4e3520;
+      letter-spacing: -0.3px;
+    }
+
+    .lead {
+      font-size: 1.05rem;
+      color: #5e4630;
+      margin-bottom: 1.8rem;
+      max-width: 660px;
+    }
+
+    .subhead {
+      font-size: 0.95rem;
+      color: #7c6246;
+      background: #f9ede1;
+      display: inline-block;
+      padding: 0.1rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 1.6rem;
+      letter-spacing: 0.4px;
+    }
+
+    /* 承接段落 */
+    .story-block {
+      background: #fffcf6;
+      padding: 1.6rem 1.8rem;
+      border-radius: 28px 12px 28px 12px;
+      margin: 1.8rem 0;
+      box-shadow: inset 0 1px 4px rgba(200, 160, 120, 0.08);
+    }
+
+    .story-block p {
+      margin-bottom: 1rem;
+    }
+
+    .story-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 特点列表 —— 简洁卡片式 */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem 1.4rem;
+      margin: 2rem 0 1.5rem;
+    }
+
+    .feature-item {
+      background: #fcf4ea;
+      padding: 1rem 1.2rem;
+      border-radius: 20px 8px 20px 8px;
+      border: 1px solid #f0dfcd;
+      transition: background 0.15s;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+
+    .feature-item:hover {
+      background: #f7eadb;
+    }
+
+    .feature-icon {
+      font-size: 1.3rem;
+      line-height: 1.4;
+      min-width: 1.8rem;
+      color: #a77b52;
+    }
+
+    .feature-text {
+      flex: 1;
+    }
+
+    .feature-text strong {
+      display: block;
+      font-weight: 550;
+      color: #4f3622;
+      margin-bottom: 0.15rem;
+    }
+
+    .feature-text span {
+      font-size: 0.9rem;
+      color: #6b553d;
+    }
+
+    /* 访问提醒 */
+    .reminder-box {
+      background: #f7ede2;
+      border-radius: 48px 16px 48px 16px;
+      padding: 1.5rem 1.8rem;
+      margin: 2rem 0 1.6rem;
+      border: 1px solid #e5d1bb;
+    }
+
+    .reminder-box strong {
+      color: #4e3520;
+    }
+
+    .reminder-box a {
+      color: #7b5a36;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1.5px solid #d6b693;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .reminder-box a:hover {
+      border-bottom-color: #7b5a36;
+      color: #3f2c1a;
+    }
+
+    /* FAQ 摘要 */
+    .faq-mini {
+      margin-top: 2rem;
+      border-top: 1px dashed #ddcdba;
+      padding-top: 1.6rem;
+    }
+
+    .faq-mini details {
+      margin-bottom: 0.8rem;
+      background: #faf3ea;
+      border-radius: 40px 12px 40px 12px;
+      padding: 0.2rem 1.2rem 0.3rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .faq-mini details[open] {
+      background: #f5e8da;
+    }
+
+    .faq-mini summary {
+      font-weight: 460;
+      color: #4f3b28;
+      padding: 0.6rem 0;
+    }
+
+    .faq-mini details p {
+      margin: 0.2rem 0 0.8rem 0.2rem;
+      font-size: 0.9rem;
+      color: #5c4632;
+      line-height: 1.6;
+    }
+
+    /* 温和结尾 */
+    .gentle-footer {
+      margin-top: 2.5rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #7b6550;
+      border-top: 1px solid #eadac7;
+      padding-top: 1.8rem;
+    }
+
+    .gentle-footer a {
+      color: #73583b;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1.5px solid #d1b79b;
+    }
+
+    .gentle-footer a:hover {
+      border-bottom-color: #73583b;
+    }
+
+    /* 响应式 */
+    @media (max-width: 640px) {
+      body {
+        padding: 1.2rem 1rem;
+      }
+      .card {
+        padding: 2rem 1.4rem 2.2rem;
+        border-radius: 32px 16px 32px 16px;
+      }
+      h1 {
+        font-size: 1.7rem;
+      }
+      .feature-grid {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+      }
+      .opener {
+        font-size: 0.95rem;
+        padding-left: 1rem;
+      }
+      .reminder-box {
+        padding: 1.2rem 1.2rem;
+        border-radius: 32px 12px 32px 12px;
+      }
+      .story-block {
+        padding: 1.2rem 1.2rem;
+      }
+      .faq-mini details {
+        padding: 0.1rem 0.8rem 0.2rem;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .card {
+        padding: 1.5rem 1rem;
+      }
+      h1 {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- 开场短句 -->
+    <div class="opener">整理一份简明笔记 · 关于使用与访问</div>
+
+    <h1>关于「雷速」的几点说明</h1>
+    <p class="lead">如果你正在寻找一个直接、清晰的起点，下面这些内容或许能帮你节省时间。</p>
+
+    <div class="subhead">从实际使用角度出发</div>
+
+    <!-- 承接段落 -->
+    <div class="story-block">
+      <p>许多人在第一次接触 <a href="https://website-cn-leisu.com" style="color:#6d5136; text-decoration:underline 1.5px dotted #c8aa8c;">雷速</a> 时，往往希望快速了解它是否适合自己的场景。与其列举宽泛的概念，不如先明确两件事：它提供怎样的信息组织方式，以及你如何稳定地找到它。</p>
+      <p>这份页面就是从这样的想法开始的——不堆砌术语，也不做夸张的承诺，只是把实际访问时需要注意的细节、功能特点以及常见问题整理在一起，方便你按需查阅。</p>
+    </div>
+
+    <!-- 特点列表 -->
+    <div class="feature-grid">
+      <div class="feature-item">
+        <div class="feature-icon">📋</div>
+        <div class="feature-text">
+          <strong>条目清晰</strong>
+          <span>分类与导航经过整理，减少寻找时的干扰</span>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">⚙️</div>
+        <div class="feature-text">
+          <strong>稳定访问</strong>
+          <span>域名保持可用，建议将地址保存在常用位置</span>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🔍</div>
+        <div class="feature-text">
+          <strong>内容聚焦</strong>
+          <span>围绕核心主题展开，不混杂无关信息</span>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📌</div>
+        <div class="feature-text">
+          <strong>持续更新</strong>
+          <span>页面结构与资源会按需调整，保持可用性</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 访问提醒 + 场景提示 -->
+    <div class="reminder-box">
+      <strong>📎 访问提醒</strong><br>
+      如果你正在寻找 <a href="https://website-cn-leisu.com">雷速</a> 的入口，请直接使用上方链接。建议在浏览器中为这个地址添加书签，避免通过第三方搜索时跳转到无关页面。另外，如果你发现页面加载缓慢，可以尝试刷新或稍后再试，这通常是临时网络原因。
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="faq-mini">
+      <details>
+        <summary>💬 常见问题：页面主要用来做什么？</summary>
+        <p>这个页面是围绕「雷速」整理的一份说明性索引，包含基本特点、访问提示和常见疑问。目的是为首次接触或需要快速回顾的人提供一个安静的参考页。</p>
+      </details>
+      <details>
+        <summary>💬 如何确保访问的是正确地址？</summary>
+        <p>请直接使用页面内的链接，或手动输入域名 <code>website-cn-leisu.com</code>。注意核对拼写，避免遗漏字母或使用相似的错误后缀。</p>
+      </details>
+      <details>
+        <summary>💬 页面内容会定期更新吗？</summary>
+        <p>会。当结构或提示需要调整时，这里会同步更新。如果你注意到某些信息已经过时，欢迎主动通过可靠渠道核对。</p>
+      </details>
+    </div>
+
+    <!-- 温和结尾 -->
+    <div class="gentle-footer">
+      <p>希望这份简明指南对你有一点帮助。<br>
+      你随时可以再次打开 <a href="https://website-cn-leisu.com">雷速</a> 查看最新情况。</p>
+      <p style="margin-top:0.6rem; opacity:0.7; font-size:0.8rem;">内容整理于近期 · 保持平实与准确</p>
+    </div>
+  </div>
+</body>
+</html>

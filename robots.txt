@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://siaw9881.github.io/website-cn-leisu-com/sitemap.xml
